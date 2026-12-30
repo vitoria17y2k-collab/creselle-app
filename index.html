@@ -4,175 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8dce9">
+  <title>Creselle | Maternidade e Bebê</title>
 
-  <title>Creselle | Maternidade e cuidado</title>
-
-  <link rel="manifest" href="./manifest.json">
+  <meta http-equiv="refresh" content="0; url=./inicio.html">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #fff9fc;
-      color: #59465b;
-      padding: 20px;
-    }
-
-    header {
-      text-align: center;
-      padding: 35px 10px;
-    }
-
-    header h1 {
-      font-size: 34px;
       color: #946a91;
-      margin-bottom: 12px;
-    }
-
-    header p {
-      font-size: 14px;
-      color: #927b91;
-      line-height: 1.6;
+      font-family: Arial, sans-serif;
+      text-align: center;
     }
 
     main {
-      max-width: 600px;
-      margin: auto;
+      padding: 25px;
     }
 
-    .welcome {
-      background: linear-gradient(135deg, #f8dce9, #e9e0fa);
-      border-radius: 22px;
-      padding: 25px 20px;
-      text-align: center;
-      margin-bottom: 25px;
+    h1 {
+      font-size: 30px;
     }
 
-    .welcome h2 {
-      font-size: 22px;
-      margin-bottom: 10px;
-      color: #765779;
-    }
-
-    .welcome p {
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #f0e4ef;
-      border-radius: 18px;
-      padding: 22px 12px;
-      text-align: center;
-      min-height: 125px;
-      box-shadow: 0 4px 12px rgba(120, 80, 120, 0.06);
-    }
-
-    .card .icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-
-    .card h3 {
-      font-size: 15px;
-      color: #805e83;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 12px;
-      color: #9a8799;
-      line-height: 1.4;
-    }
-
-    footer {
-      text-align: center;
-      padding: 35px 10px 15px;
-      font-size: 12px;
-      color: #aa96a9;
-    }
-
-    @media (max-width: 380px) {
-      .cards {
-        grid-template-columns: 1fr;
-      }
+    a {
+      color: #946a91;
     }
   </style>
 </head>
 
 <body>
-
-  <header>
-    <h1>🦋 Creselle</h1>
-    <p>Cada descoberta, cada cuidado,<br>
-    cada nova versão de nós.</p>
-  </header>
-
   <main>
-    <section class="welcome">
-      <h2>Um espaço para cuidar de vocês.</h2>
-      <p>
-        Acompanhe a maternidade, registre os momentos
-        especiais e descubra cada fase do desenvolvimento
-        do seu bebê.
-      </p>
-    </section>
-
-    <section class="cards">
-
-      <div class="card">
-        <div class="icon">👶</div>
-        <h3>Meu bebê</h3>
-        <p>Rotina, saúde e desenvolvimento.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🤍</div>
-        <h3>Minha maternidade</h3>
-        <p>Cuidados, sentimentos e bem-estar.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📅</div>
-        <h3>Minha rotina</h3>
-        <p>Organização, tarefas e lembretes.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📸</div>
-        <h3>Nossas memórias</h3>
-        <p>Guarde momentos inesquecíveis.</p>
-      </div>
-
-    </section>
+    <h1>🦋 Creselle</h1>
+    <p>Preparando seu espaço...</p>
+    <p>Se a página não abrir automaticamente, <a href="./inicio.html">toque aqui</a>.</p>
   </main>
-
-  <footer>
-    Creselle © 2026 · Feito para acompanhar cada fase.
-  </footer>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch((erro) => {
-            console.error("Erro ao registrar o serviço:", erro);
-          });
-      });
-    }
-  </script>
-
 </body>
 </html>
