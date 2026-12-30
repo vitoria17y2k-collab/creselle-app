@@ -202,5 +202,27 @@
     Feito para acompanhar cada fase.
   </footer>
 
+<script type="module">
+  import "./supabase-config.js";
+
+  const { data, error } = await window.creselleSupabase.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("./entrar.html");
+  } else {
+    document.body.style.visibility = "visible";
+  }
+<script type="module">
+  import "./supabase-config.js";
+
+  const { data, error } = await window.creselleSupabase.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("./entrar.html");
+  } else {
+    document.body.style.visibility = "visible";
+  }
+</script>
+
 </body>
 </html>
