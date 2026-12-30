@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9fc">
+  <title>Minha família | Creselle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #fff9fc;
+      color: #59465b;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    h1 {
+      color: #946a91;
+    }
+
+    main {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .cartao {
+      background: white;
+      border: 1px solid #f0e3ee;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #946a91;
+      text-decoration: none;
+    }
+
+    button {
+      background: #946a91;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body style="visibility: hidden;">
+
+  <header>
+    <h1>🦋 Minha família</h1>
+    <p>Um espaço para compartilhar o cuidado.</p>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <h2> Nossa família ♡ </h2>
+      <p>
+        Em breve, você poderá organizar os familiares
+        e compartilhar o acompanhamento da maternidade.
+      </p>
+      <p>Estamos preparando esse espaço!</p>
+    </section>
+
+    <p style="text-align:center; margin-top:25px;">
+      <a href="inicio.html">← Voltar ao início</a>
+    </p>
+
+    <button id="sairConta" style="width:100%; margin-top:15px;">
+      Sair da conta
+    </button>
+  </main>
+
+  <script type="module">
+    import "./supabase-config.js";
+
+    const supabase = window.creselleSupabase;
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+      window.location.replace("./entrar.html");
+    } else {
+      document.body.style.visibility = "visible";
+    }
+
+    document.getElementById("sairConta").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      window.location.replace("./entrar.html");
+    });
+  </script>
+
+</body>
+</html>
