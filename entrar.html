@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9fc">
+  <title>Entrar | Creselle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(145deg, #fff9fc, #f2eafa);
+      color: #59465b;
+      padding: 25px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo h1 {
+      color: #946a91;
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .logo p {
+      color: #927b91;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .formulario {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 24px;
+      box-shadow: 0 8px 25px rgba(120, 80, 120, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #805e83;
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .descricao {
+      text-align: center;
+      color: #9a8799;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #765779;
+      margin: 15px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #eaddea;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fffafd;
+    }
+
+    input:focus {
+      border-color: #b994bd;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 15px;
+      margin-top: 24px;
+      background: linear-gradient(100deg, #d9b8d8, #eac9dc);
+      color: #634d69;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 2;
+      color: #927b91;
+    }
+
+    .links a {
+      color: #946a91;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .voltar {
+      display: block;
+      text-align: center;
+      color: #946a91;
+      text-decoration: none;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="logo">
+      <h1>🦋 Creselle</h1>
+      <p>Cada descoberta, cada cuidado,<br>
+      cada nova versão de nós.</p>
+    </div>
+
+    <div class="formulario">
+
+      <h2>Que bom ter você aqui!</h2>
+
+      <p class="descricao">
+        Entre na sua conta para continuar
+        acompanhando sua jornada.
+      </p>
+
+      <form id="formEntrar">
+
+        <label for="email">Seu e-mail</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Digite seu e-mail"
+          autocomplete="email"
+          required
+        >
+
+        <label for="senha">Sua senha</label>
+        <input
+          type="password"
+          id="senha"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">Entrar na minha conta</button>
+
+      </form>
+
+      <div class="links">
+        <a href="recuperar-senha.html">Esqueci minha senha</a>
+        <p>
+          Ainda não tem conta?
+          <a href="cadastro.html">Criar conta</a>
+        </p>
+      </div>
+
+    </div>
+
+    <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  </div>
+
+  <script>
+    document.getElementById("formEntrar").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      alert("A entrada será conectada ao sistema de contas na próxima etapa.");
+    });
+  </script>
+
+</body>
+</html>
