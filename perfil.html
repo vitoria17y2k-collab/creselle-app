@@ -140,6 +140,15 @@
     <h1>🦋 Creselle</h1>
     <p>Seu espaço, sua história, sua família.</p>
   </header>
+  <div style="max-width: 520px; margin: 0 auto 15px; text-align: right;">
+  <button
+    type="button"
+    id="sairConta"
+    style="width: auto; background: #946a91; color: white; padding: 10px 18px;"
+  >
+    Sair da conta
+  </button>
+  </div>
 
   <main>
 
@@ -349,7 +358,10 @@ observacoes: document.getElementById("observacoes").value.trim()
       botao.textContent = "Salvar meu perfil";
     }
   });
-
+document.getElementById("sairConta").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  window.location.href = "./entrar.html";
+});
   carregarPerfil();
   </script>
 
