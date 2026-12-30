@@ -214,21 +214,47 @@
 
   </div>
 
-  <script>
-    document.getElementById("formCadastro").addEventListener("submit", function(event) {
-      event.preventDefault();
+  <script type="module">
+  import "./supabase-config.js";
 
-      const senha = document.getElementById("senha").value;
-      const confirmar = document.getElementById("confirmarSenha").value;
+  const formulario = document.getElementById("formCadastro");
 
-      if (senha !== confirmar) {
-        alert("As senhas não são iguais. Confira e tente novamente.");
-        return;
-      }
+  formulario.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-      alert("A tela está pronta! O cadastro será conectado ao sistema seguro na próxima etapa.");
-    });
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+    const confirmar = document.getElementById("confirmarSenha").value;
+
+    if (senha !== confirmar) {
+      alert("As senhas não são iguais.");
+      return;
+    }
+
+    const botao = formulario.querySelector("button");
+    botao.disabled = true;
+    botao.textContent = "Criando conta...";
+
+    try {
+      const { error } = await window.creselleSupabase.auth.signUp({
+        email,
+        password: senha,
+        options: {
+          data: { nome: nome }
+        }
+      });
+
+      if (error) throw error;
+
+      alert("Cadastro enviado! Confira seu e-mail para confirmar a conta.");
+    } catch (erro) {
+      alert("Não foi possível criar a conta: " + erro.message);
+    } finally {
+      botao.disabled = false;
+      botao.textContent = "Criar minha conta";
+    }
+  });
   </script>
-
 </body>
 </html>
