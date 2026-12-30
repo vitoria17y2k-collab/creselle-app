@@ -152,7 +152,7 @@
   </style>
 </head>
 
-<body>
+<body style="visibility: hidden;">
 
   <a class="voltar" href="inicio.html">← Voltar ao início</a>
 
@@ -299,5 +299,15 @@
     });
   </script>
 
+<script type="module">
+  import "./supabase-config.js";
+    const { data, error } = await window.creselleSupabase.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("./entrar.html");
+  } else {
+    document.body.style.visibility = "visible";
+  }
+  </script>
 </body>
 </html>
