@@ -134,7 +134,7 @@
   </style>
 </head>
 
-<body>
+<body style="visibility: hidden;">
 
   <header>
     <h1>🦋 Creselle</h1>
@@ -276,6 +276,7 @@
       window.location.href = "./entrar.html";
       return;
     }
+        document.body.style.visibility = "visible";
 
     const { data, error: erroPerfil } = await supabase
       .from("perfis")
