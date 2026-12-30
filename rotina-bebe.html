@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8dce9">
+  <meta name="theme-color" content="#fff9fc">
   <title>Rotina do bebê | Creselle</title>
 
   <style>
@@ -39,6 +39,11 @@
       color: #946a91;
       text-decoration: none;
       margin-bottom: 15px;
+    }
+
+    main {
+      max-width: 520px;
+      margin: auto;
     }
 
     .cartao {
@@ -79,16 +84,24 @@
     }
 
     button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 18px;
+      padding: 12px;
       border: none;
       border-radius: 12px;
       background: #946a91;
       color: white;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #botaoSalvar {
+      width: 100%;
+      margin-top: 18px;
     }
 
     .registro {
@@ -103,11 +116,34 @@
       color: #946a91;
     }
 
+    .registro p {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 10px;
+    }
+
+    .acoes button {
+      flex: 1;
+    }
+
+    .botaoExcluir {
+      background: #b87987;
+    }
+
     .vazio {
       color: #998c98;
       font-size: 14px;
       text-align: center;
       padding: 15px 0;
+    }
+
+    #mensagem {
+      font-size: 14px;
+      text-align: center;
     }
 
     footer {
@@ -121,124 +157,306 @@
 
 <body style="visibility: hidden;">
 
-  <a class="voltar" href="inicio.html">← Voltar ao início</a>
+  <main>
 
-  <header>
-    <h1>🦋 Rotina do bebê</h1>
-    <p>Pequenos registros, grandes lembranças.</p>
-  </header>
+    <a class="voltar" href="inicio.html">← Voltar ao início</a>
 
-  <section class="cartao">
-    <h2>Novo registro</h2>
+    <header>
+      <h1>🦋 Rotina do bebê</h1>
+      <p>Pequenos registros, grandes lembranças.</p>
+    </header>
 
-    <form id="formulario">
+    <section class="cartao">
+      <h2>Novo registro ♡</h2>
 
-      <label for="tipo">O que deseja registrar?</label>
-      <select id="tipo" required>
-        <option value="">Selecione</option>
-        <option value="Alimentação">Alimentação</option>
-        <option value="Sono">Sono</option>
-        <option value="Fralda">Troca de fralda</option>
-        <option value="Banho">Banho</option>
-        <option value="Higiene">Higiene</option>
-        <option value="Observação">Observação</option>
-      </select>
+      <form id="formulario">
 
-      <label for="data">Data</label>
-      <input type="date" id="data" required>
+        <label for="tipo">O que deseja registrar?</label>
+        <select id="tipo" required>
+          <option value="">Selecione</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Sono">Sono</option>
+          <option value="Fralda">Troca de fralda</option>
+          <option value="Banho">Banho</option>
+          <option value="Higiene">Higiene</option>
+          <option value="Observação">Observação</option>
+        </select>
 
-      <label for="horario">Horário</label>
-      <input type="time" id="horario" required>
+        <label for="data">Data</label>
+        <input type="date" id="data" required>
 
-      <label for="detalhes">Detalhes do registro</label>
-      <textarea id="detalhes"
-        placeholder="Ex.: mamou no peito direito, dormiu por um período..."></textarea>
+        <label for="horario">Horário</label>
+        <input type="time" id="horario" required>
 
-      <button type="submit">Adicionar registro</button>
+        <label for="detalhes">Detalhes do registro</label>
+        <textarea
+          id="detalhes"
+          placeholder="Escreva os detalhes..."
+        ></textarea>
 
-    </form>
-  </section>
+        <button type="submit" id="botaoSalvar">
+          Adicionar registro
+        </button>
 
-  <section class="cartao">
-    <h2>Registros de hoje</h2>
-    <div id="lista" class="vazio">
-      Nenhum registro adicionado nesta sessão.
-    </div>
-  </section>
+        <p id="mensagem"></p>
 
-  <footer>
-    Creselle © 2026 · Cada cuidado conta.
-  </footer>
+      </form>
+    </section>
 
-  <script>
+    <section class="cartao">
+      <h2>Histórico de registros ♡</h2>
+
+      <div id="lista" class="vazio">
+        Carregando registros...
+      </div>
+    </section>
+
+    <button id="sairConta" style="width:100%;">
+      Sair da conta
+    </button>
+
+    <footer>
+      Creselle © 2026 · Cada cuidado conta.
+    </footer>
+
+  </main>
+
+  <script type="module">
+    import "./supabase-config.js";
+
+    const supabase = window.creselleSupabase;
+
     const formulario = document.getElementById("formulario");
     const lista = document.getElementById("lista");
+    const mensagem = document.getElementById("mensagem");
+    const botaoSalvar = document.getElementById("botaoSalvar");
 
-    const dataAtual = new Date();
-    const ano = dataAtual.getFullYear();
-    const mes = String(dataAtual.getMonth() + 1).padStart(2, "0");
-    const dia = String(dataAtual.getDate()).padStart(2, "0");
+    const { data, error } = await supabase.auth.getSession();
 
-    document.getElementById("data").value =
-      `${ano}-${mes}-${dia}`;
+    if (error || !data.session) {
+      window.location.replace("./entrar.html");
+    } else {
+      document.body.style.visibility = "visible";
+      preencherDataAtual();
+      carregarRegistros();
+    }
 
-    document.getElementById("horario").value =
-      `${String(dataAtual.getHours()).padStart(2, "0")}:${String(dataAtual.getMinutes()).padStart(2, "0")}`;
+    function preencherDataAtual() {
+      const agora = new Date();
 
-    formulario.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const tipo = document.getElementById("tipo").value;
-      const data = document.getElementById("data").value;
-      const horario = document.getElementById("horario").value;
-      const detalhes = document.getElementById("detalhes").value;
-
-      if (!tipo || !data || !horario) {
-        alert("Preencha os campos obrigatórios.");
-        return;
-      }
-
-      if (lista.classList.contains("vazio")) {
-        lista.innerHTML = "";
-        lista.classList.remove("vazio");
-      }
-
-      const registro = document.createElement("div");
-      registro.className = "registro";
-
-      const titulo = document.createElement("strong");
-      titulo.textContent = tipo;
-
-      const horarioTexto = document.createElement("p");
-      horarioTexto.textContent = `${data.split("-").reverse().join("/")} às ${horario}`;
-
-      const detalhesTexto = document.createElement("p");
-      detalhesTexto.textContent = detalhes || "Sem detalhes adicionais.";
-
-      registro.appendChild(titulo);
-      registro.appendChild(horarioTexto);
-      registro.appendChild(detalhesTexto);
-
-      lista.prepend(registro);
-
-      formulario.reset();
+      const ano = agora.getFullYear();
+      const mes = String(agora.getMonth() + 1).padStart(2, "0");
+      const dia = String(agora.getDate()).padStart(2, "0");
 
       document.getElementById("data").value =
         `${ano}-${mes}-${dia}`;
 
-      alert("Registro adicionado nesta sessão!");
+      document.getElementById("horario").value =
+        `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
+    }
+
+    document.getElementById("sairConta").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      window.location.replace("./entrar.html");
+    });
+
+    async function carregarRegistros() {
+      const { data: registros, error } = await supabase
+        .from("registros_rotina_bebe")
+        .select("*")
+        .eq("perfil_id", data.session.user.id)
+        .order("data", { ascending: false })
+        .order("horario", { ascending: false });
+
+      if (error) {
+        lista.textContent = "Não foi possível carregar os registros.";
+        return;
+      }
+
+      lista.innerHTML = "";
+
+      if (!registros || registros.length === 0) {
+        lista.className = "vazio";
+        lista.textContent = "Nenhum registro cadastrado ainda.";
+        return;
+      }
+
+      lista.className = "";
+
+      registros.forEach((registro) => {
+        const item = document.createElement("div");
+        item.className = "registro";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = registro.tipo;
+
+        const horarioTexto = document.createElement("p");
+
+        const dataFormatada =
+          registro.data.split("-").reverse().join("/");
+
+        horarioTexto.textContent =
+          dataFormatada + " às " + registro.horario.slice(0, 5);
+
+        const detalhesTexto = document.createElement("p");
+        detalhesTexto.textContent =
+          registro.detalhes || "Sem detalhes adicionais.";
+
+        const acoes = document.createElement("div");
+        acoes.className = "acoes";
+
+        const editar = document.createElement("button");
+        editar.textContent = "Editar";
+
+        editar.addEventListener("click", () => {
+          editarRegistro(registro);
+        });
+
+        const excluir = document.createElement("button");
+        excluir.textContent = "Excluir";
+        excluir.className = "botaoExcluir";
+
+        excluir.addEventListener("click", () => {
+          excluirRegistro(registro);
+        });
+
+        acoes.append(editar, excluir);
+        item.append(titulo, horarioTexto, detalhesTexto, acoes);
+
+        lista.appendChild(item);
+      });
+    }
+
+    async function editarRegistro(registro) {
+      const novoTipo = prompt(
+        "Tipo de registro:",
+        registro.tipo
+      );
+
+      if (novoTipo === null) return;
+
+      if (!novoTipo.trim()) {
+        alert("Informe o tipo do registro.");
+        return;
+      }
+
+      const novaData = prompt(
+        "Data (AAAA-MM-DD):",
+        registro.data
+      );
+
+      if (novaData === null) return;
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(novaData)) {
+        alert("Informe uma data válida.");
+        return;
+      }
+
+      const novoHorario = prompt(
+        "Horário (HH:MM):",
+        registro.horario.slice(0, 5)
+      );
+
+      if (novoHorario === null) return;
+
+      if (!/^\d{2}:\d{2}$/.test(novoHorario)) {
+        alert("Informe um horário válido.");
+        return;
+      }
+
+      const novosDetalhes = prompt(
+        "Detalhes:",
+        registro.detalhes || ""
+      );
+
+      if (novosDetalhes === null) return;
+
+      const { error } = await supabase
+        .from("registros_rotina_bebe")
+        .update({
+          tipo: novoTipo.trim(),
+          data: novaData,
+          horario: novoHorario,
+          detalhes: novosDetalhes.trim() || null
+        })
+        .eq("id", registro.id)
+        .eq("perfil_id", data.session.user.id);
+
+      if (error) {
+        alert("Não foi possível atualizar o registro.");
+        return;
+      }
+
+      alert("Registro atualizado com sucesso!");
+      carregarRegistros();
+    }
+
+    async function excluirRegistro(registro) {
+      const confirmar = confirm(
+        "Deseja realmente excluir este registro?"
+      );
+
+      if (!confirmar) return;
+
+      const { error } = await supabase
+        .from("registros_rotina_bebe")
+        .delete()
+        .eq("id", registro.id)
+        .eq("perfil_id", data.session.user.id);
+
+      if (error) {
+        alert("Não foi possível excluir o registro.");
+        return;
+      }
+
+      alert("Registro excluído com sucesso.");
+      carregarRegistros();
+    }
+
+    formulario.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const tipo = document.getElementById("tipo").value;
+      const dataRegistro = document.getElementById("data").value;
+      const horario = document.getElementById("horario").value;
+      const detalhes = document.getElementById("detalhes").value.trim();
+
+      if (!tipo || !dataRegistro || !horario) {
+        mensagem.textContent = "Preencha os campos obrigatórios.";
+        return;
+      }
+
+      botaoSalvar.disabled = true;
+      botaoSalvar.textContent = "Salvando...";
+      mensagem.textContent = "";
+
+      const { error } = await supabase
+        .from("registros_rotina_bebe")
+        .insert({
+          perfil_id: data.session.user.id,
+          tipo: tipo,
+          data: dataRegistro,
+          horario: horario,
+          detalhes: detalhes || null
+        });
+
+      botaoSalvar.disabled = false;
+      botaoSalvar.textContent = "Adicionar registro";
+
+      if (error) {
+        mensagem.textContent =
+          "Não foi possível salvar. Tente novamente.";
+        return;
+      }
+
+      formulario.reset();
+      preencherDataAtual();
+
+      mensagem.textContent = "Registro salvo com sucesso! ♡";
+
+      await carregarRegistros();
     });
   </script>
 
-<script type="module">
-  import "./supabase-config.js";
-    const { data, error } = await window.creselleSupabase.auth.getSession();
-
-  if (error || !data.session) {
-    window.location.replace("./entrar.html");
-  } else {
-    document.body.style.visibility = "visible";
-  }
-  </script>
 </body>
 </html>
