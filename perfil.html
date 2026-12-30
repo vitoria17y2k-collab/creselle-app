@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9fc">
+  <title>Meu perfil | Creselle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff9fc;
+      color: #59465b;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 10px 25px;
+    }
+
+    header h1 {
+      color: #946a91;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #927b91;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .introducao {
+      background: linear-gradient(135deg, #f8dce9, #e9e0fa);
+      border-radius: 20px;
+      padding: 23px 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .introducao h2 {
+      color: #765779;
+      font-size: 21px;
+      margin-bottom: 9px;
+    }
+
+    .introducao p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .secao {
+      background: white;
+      padding: 22px 18px;
+      border-radius: 19px;
+      margin-bottom: 18px;
+      border: 1px solid #f0e4ef;
+      box-shadow: 0 4px 12px rgba(120, 80, 120, 0.05);
+    }
+
+    .secao h3 {
+      color: #805e83;
+      font-size: 17px;
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      color: #765779;
+      font-size: 13px;
+      margin: 15px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #eaddea;
+      border-radius: 11px;
+      background: #fffafd;
+      color: #59465b;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #b994bd;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .observacao {
+      color: #a18fa0;
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 15px;
+      background: linear-gradient(100deg, #d9b8d8, #eac9dc);
+      color: #634d69;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .voltar {
+      display: block;
+      text-align: center;
+      margin: 22px 0;
+      color: #946a91;
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🦋 Creselle</h1>
+    <p>Seu espaço, sua história, sua família.</p>
+  </header>
+
+  <main>
+
+    <section class="introducao">
+      <h2>Vamos conhecer vocês?</h2>
+      <p>
+        Essas informações ajudam a organizar
+        a experiência de maternidade e acompanhar
+        cada fase do desenvolvimento do bebê.
+      </p>
+    </section>
+
+    <form id="formPerfil">
+
+      <section class="secao">
+        <h3>🤍 Sobre a mãe</h3>
+
+        <label for="nomeMae">Nome da mãe</label>
+        <input
+          type="text"
+          id="nomeMae"
+          placeholder="Como você se chama?"
+          required
+        >
+
+        <label for="nascimentoMae">Data de nascimento</label>
+        <input type="date" id="nascimentoMae">
+
+        <label for="emailMae">E-mail</label>
+        <input
+          type="email"
+          id="emailMae"
+          placeholder="Seu e-mail"
+        >
+
+        <label for="cidade">Cidade</label>
+        <input
+          type="text"
+          id="cidade"
+          placeholder="Sua cidade"
+        >
+
+        <label for="estado">Estado</label>
+        <select id="estado">
+          <option value="">Selecione seu estado</option>
+          <option value="AC">Acre</option>
+          <option value="AL">Alagoas</option>
+          <option value="AP">Amapá</option>
+          <option value="AM">Amazonas</option>
+          <option value="BA">Bahia</option>
+          <option value="CE">Ceará</option>
+          <option value="DF">Distrito Federal</option>
+          <option value="ES">Espírito Santo</option>
+          <option value="GO">Goiás</option>
+          <option value="MA">Maranhão</option>
+          <option value="MT">Mato Grosso</option>
+          <option value="MS">Mato Grosso do Sul</option>
+          <option value="MG">Minas Gerais</option>
+          <option value="PA">Pará</option>
+          <option value="PB">Paraíba</option>
+          <option value="PR">Paraná</option>
+          <option value="PE">Pernambuco</option>
+          <option value="PI">Piauí</option>
+          <option value="RJ">Rio de Janeiro</option>
+          <option value="RN">Rio Grande do Norte</option>
+          <option value="RS">Rio Grande do Sul</option>
+          <option value="RO">Rondônia</option>
+          <option value="RR">Roraima</option>
+          <option value="SC">Santa Catarina</option>
+          <option value="SP">São Paulo</option>
+          <option value="SE">Sergipe</option>
+          <option value="TO">Tocantins</option>
+        </select>
+      </section>
+
+      <section class="secao">
+        <h3>👶 Sobre o bebê</h3>
+
+        <label for="nomeBebe">Nome do bebê</label>
+        <input
+          type="text"
+          id="nomeBebe"
+          placeholder="Nome do bebê"
+          required
+        >
+
+        <label for="sexo">Sexo do bebê</label>
+        <select id="sexo">
+          <option value="">Selecione</option>
+          <option value="feminino">Feminino</option>
+          <option value="masculino">Masculino</option>
+          <option value="nao-informado">Prefiro não informar</option>
+        </select>
+
+        <label for="dataNascimento">Data prevista ou nascimento</label>
+        <input type="date" id="dataNascimento">
+
+        <label for="situacao">Situação atual</label>
+        <select id="situacao">
+          <option value="gestacao">Estou grávida</option>
+          <option value="nascido">Meu bebê já nasceu</option>
+        </select>
+
+        <label for="observacoes">Observações</label>
+        <textarea
+          id="observacoes"
+          placeholder="Alguma informação que gostaria de registrar?"
+        ></textarea>
+
+        <p class="observacao">
+          Você poderá atualizar essas informações sempre que precisar.
+        </p>
+      </section>
+
+      <button type="submit">Salvar meu perfil</button>
+
+    </form>
+
+    <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  </main>
+
+  <script>
+    document.getElementById("formPerfil").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      alert(
+        "A tela de perfil está pronta! " +
+        "Na próxima etapa vamos conectar os dados ao armazenamento seguro."
+      );
+    });
+  </script>
+
+</body>
+</html>
