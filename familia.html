@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -25,7 +24,7 @@
       padding: 25px 10px;
     }
 
-    h1 {
+    h1, h2 {
       color: #946a91;
     }
 
@@ -42,10 +41,6 @@
       text-align: center;
       line-height: 1.6;
       margin-bottom: 18px;
-    }
-
-    h2 {
-      color: #946a91;
     }
 
     label {
@@ -75,14 +70,14 @@
       cursor: pointer;
     }
 
-    form button {
-      width: 100%;
-      margin-top: 18px;
-    }
-
     button:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    form button {
+      width: 100%;
+      margin-top: 18px;
     }
 
     a {
@@ -100,8 +95,22 @@
     }
 
     .familiar p {
-      margin-bottom: 0;
+      margin-bottom: 12px;
       font-size: 14px;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 10px;
+    }
+
+    .acoes button {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .botaoExcluir {
+      background: #b87987;
     }
 
     #mensagem {
@@ -237,11 +246,98 @@
           familiar.parentesco +
           (familiar.email ? " • " + familiar.email : "");
 
-        item.appendChild(nome);
-        item.appendChild(detalhes);
+        const acoes = document.createElement("div");
+        acoes.className = "acoes";
 
+        const editar = document.createElement("button");
+        editar.textContent = "Editar";
+
+        editar.addEventListener("click", () => {
+          editarFamiliar(familiar);
+        });
+
+        const excluir = document.createElement("button");
+        excluir.textContent = "Excluir";
+        excluir.className = "botaoExcluir";
+
+        excluir.addEventListener("click", () => {
+          excluirFamiliar(familiar);
+        });
+
+        acoes.append(editar, excluir);
+        item.append(nome, detalhes, acoes);
         listaFamiliares.appendChild(item);
       });
+    }
+
+    async function editarFamiliar(familiar) {
+      const novoNome = prompt("Nome do familiar:", familiar.nome);
+
+      if (novoNome === null) return;
+
+      if (!novoNome.trim()) {
+        alert("O nome não pode ficar vazio.");
+        return;
+      }
+
+      const novoParentesco = prompt(
+        "Grau de parentesco:",
+        familiar.parentesco || "Outro"
+      );
+
+      if (novoParentesco === null) return;
+
+      if (!novoParentesco.trim()) {
+        alert("Informe o parentesco.");
+        return;
+      }
+
+      const novoEmail = prompt(
+        "E-mail do familiar (opcional):",
+        familiar.email || ""
+      );
+
+      if (novoEmail === null) return;
+
+      const { error } = await supabase
+        .from("familiares")
+        .update({
+          nome: novoNome.trim(),
+          parentesco: novoParentesco.trim(),
+          email: novoEmail.trim() || null
+        })
+        .eq("id", familiar.id)
+        .eq("perfil_id", data.session.user.id);
+
+      if (error) {
+        alert("Não foi possível editar o familiar.");
+        return;
+      }
+
+      alert("Familiar atualizado com sucesso! ♡");
+      carregarFamiliares();
+    }
+
+    async function excluirFamiliar(familiar) {
+      const confirmar = confirm(
+        "Deseja realmente excluir " + familiar.nome + "?"
+      );
+
+      if (!confirmar) return;
+
+      const { error } = await supabase
+        .from("familiares")
+        .delete()
+        .eq("id", familiar.id)
+        .eq("perfil_id", data.session.user.id);
+
+      if (error) {
+        alert("Não foi possível excluir o familiar.");
+        return;
+      }
+
+      alert("Familiar excluído com sucesso.");
+      carregarFamiliares();
     }
 
     formFamiliar.addEventListener("submit", async (event) => {
