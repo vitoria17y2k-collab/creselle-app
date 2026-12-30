@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9fc">
+  <title>Início | Creselle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff9fc;
+      color: #59465b;
+      padding-bottom: 35px;
+    }
+
+    header {
+      padding: 25px 20px;
+      background: linear-gradient(135deg, #f8dce9, #e9e0fa);
+      border-radius: 0 0 28px 28px;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      color: #805e83;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .perfil {
+      text-decoration: none;
+      color: #765779;
+      background: white;
+      padding: 10px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .saudacao h1 {
+      font-size: 23px;
+      color: #765779;
+      margin-bottom: 9px;
+    }
+
+    .saudacao p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #765f79;
+    }
+
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 23px 17px;
+    }
+
+    .titulo-secao {
+      color: #805e83;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .destaque {
+      background: white;
+      padding: 19px;
+      border-radius: 19px;
+      border: 1px solid #f0e4ef;
+      margin-bottom: 25px;
+    }
+
+    .destaque h3 {
+      font-size: 16px;
+      color: #805e83;
+      margin-bottom: 8px;
+    }
+
+    .destaque p {
+      font-size: 13px;
+      color: #927b91;
+      line-height: 1.5;
+    }
+
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .cartao {
+      background: white;
+      border: 1px solid #f0e4ef;
+      border-radius: 19px;
+      padding: 20px 14px;
+      min-height: 145px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px rgba(120, 80, 120, 0.05);
+      transition: transform 0.2s;
+    }
+
+    .cartao:active {
+      transform: scale(0.97);
+    }
+
+    .icone {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .cartao h3 {
+      color: #805e83;
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .cartao p {
+      color: #9a8799;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .atalhos {
+      margin-top: 27px;
+    }
+
+    .atalho {
+      display: block;
+      background: #f7edf7;
+      color: #805e83;
+      padding: 15px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: #aa96a9;
+      font-size: 12px;
+      padding: 20px;
+    }
+
+    @media (max-width: 350px) {
+      .grade {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="topo">
+      <div class="logo">🦋 Creselle</div>
+      <a href="perfil.html" class="perfil">Meu perfil</a>
+    </div>
+
+    <div class="saudacao">
+      <h1>Bem-vinda ao seu espaço!</h1>
+      <p>
+        Cada fase tem suas descobertas.
+        Estamos aqui para ajudar você a organizar,
+        acompanhar e guardar cada momento.
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="destaque">
+      <h3>Um novo capítulo começa aqui 🤍</h3>
+      <p>
+        Cuide de você, acompanhe seu bebê
+        e registre os momentos especiais
+        da sua família.
+      </p>
+    </section>
+
+    <h2 class="titulo-secao">Explore o Creselle</h2>
+
+    <section class="grade">
+
+      <a href="perfil.html" class="cartao">
+        <div class="icone">👶</div>
+        <h3>Meu bebê</h3>
+        <p>Desenvolvimento, saúde e cuidados.</p>
+      </a>
+
+      <a href="perfil.html" class="cartao">
+        <div class="icone">🤍</div>
+        <h3>Minha maternidade</h3>
+        <p>Bem-estar, sentimentos e autocuidado.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">🍼</div>
+        <h3>Rotina do bebê</h3>
+        <p>Alimentação, sono e higiene.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">📅</div>
+        <h3>Minha organização</h3>
+        <p>Calendário, tarefas e lembretes.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">📸</div>
+        <h3>Nossas memórias</h3>
+        <p>Fotos, lembranças e primeiras vezes.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">👨‍👩‍👧</div>
+        <h3>Nossa família</h3>
+        <p>Participação e organização familiar.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">💗</div>
+        <h3>Saúde e cuidados</h3>
+        <p>Consultas, vacinas e acompanhamentos.</p>
+      </a>
+
+      <a href="#" class="cartao">
+        <div class="icone">📚</div>
+        <h3>Aprender e descobrir</h3>
+        <p>Conteúdos para cada fase.</p>
+      </a>
+
+    </section>
+
+    <section class="atalhos">
+      <h2 class="titulo-secao">Acessos rápidos</h2>
+
+      <a href="perfil.html" class="atalho">
+        ✨ Completar meu perfil
+      </a>
+
+      <a href="cadastro.html" class="atalho">
+        🦋 Criar uma conta
+      </a>
+
+      <a href="entrar.html" class="atalho">
+        🔐 Entrar na minha conta
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    Creselle © 2026 · Cada fase merece ser lembrada.
+  </footer>
+
+</body>
+</html>
