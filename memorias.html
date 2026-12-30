@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce9">
+  <title>Nossas memórias | Creselle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #fff9fc;
+      color: #554653;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      color: #946a91;
+    }
+
+    header p {
+      color: #887987;
+      font-size: 14px;
+    }
+
+    .voltar {
+      display: inline-block;
+      color: #946a91;
+      text-decoration: none;
+      margin-bottom: 15px;
+    }
+
+    .cartao {
+      background: white;
+      border: 1px solid #f0e3ee;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px #eadce633;
+    }
+
+    h2 {
+      color: #946a91;
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e8d9e7;
+      border-radius: 10px;
+      background: #fffafd;
+      color: #554653;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      font-size: 13px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      background: #946a91;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .adicionar {
+      width: 100%;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    .aviso {
+      background: #fbf1fa;
+      color: #80647f;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .memoria {
+      border: 1px solid #f0e3ee;
+      background: #fffafd;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .memoria h3 {
+      color: #946a91;
+      margin: 0 0 8px;
+    }
+
+    .memoria p {
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .memoria img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .data-memoria {
+      color: #998c98;
+      font-size: 12px;
+    }
+
+    .excluir {
+      background: #f1e4ef;
+      color: #946a91;
+      margin-top: 8px;
+    }
+
+    .vazio {
+      text-align: center;
+      color: #998c98;
+      font-size: 14px;
+      padding: 20px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: #a18e9f;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="voltar" href="inicio.html">← Voltar ao início</a>
+
+  <header>
+    <h1>♡ Nossas memórias</h1>
+    <p>Uma coleção de momentos que merecem ser lembrados.</p>
+  </header>
+
+  <section class="cartao">
+    <h2>Registrar uma lembrança</h2>
+
+    <div class="aviso">
+      Esta é uma versão de demonstração. As lembranças e imagens
+      não serão armazenadas permanentemente.
+    </div>
+
+    <form id="formulario">
+
+      <label for="titulo">Título da lembrança</label>
+      <input
+        type="text"
+        id="titulo"
+        placeholder="Ex.: Nossa primeira foto juntas"
+        required
+      >
+
+      <label for="categoria">Tipo de lembrança</label>
+      <select id="categoria">
+        <option value="Primeiras vezes">Primeiras vezes</option>
+        <option value="Conquistas">Conquistas</option>
+        <option value="Momentos especiais">Momentos especiais</option>
+        <option value="Maternidade">Maternidade</option>
+        <option value="Crescimento do bebê">Crescimento do bebê</option>
+        <option value="Outros">Outros</option>
+      </select>
+
+      <label for="data">Data da lembrança</label>
+      <input type="date" id="data" required>
+
+      <label for="descricao">Conte um pouquinho sobre esse momento</label>
+      <textarea
+        id="descricao"
+        placeholder="Escreva sua lembrança, o que aconteceu e por que esse momento foi especial..."
+      ></textarea>
+
+      <label for="foto">Adicionar uma foto (opcional)</label>
+      <input
+        type="file"
+        id="foto"
+        accept="image/*"
+      >
+
+      <button class="adicionar" type="submit">
+        Guardar lembrança nesta sessão
+      </button>
+
+    </form>
+  </section>
+
+  <section class="cartao">
+    <h2>Nosso álbum de lembranças</h2>
+
+    <div id="lista" class="vazio">
+      Suas lembranças aparecerão aqui.
+    </div>
+  </section>
+
+  <footer>
+    Creselle © 2026 · Cada descoberta, cada cuidado.
+  </footer>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const lista = document.getElementById("lista");
+    const campoFoto = document.getElementById("foto");
+
+    formulario.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const titulo = document.getElementById("titulo").value.trim();
+      const categoria = document.getElementById("categoria").value;
+      const data = document.getElementById("data").value;
+      const descricao = document.getElementById("descricao").value.trim();
+      const arquivo = campoFoto.files[0];
+
+      if (!titulo || !data) {
+        alert("Preencha o título e a data da lembrança.");
+        return;
+      }
+
+      if (arquivo && !arquivo.type.startsWith("image/")) {
+        alert("Selecione um arquivo de imagem válido.");
+        return;
+      }
+
+      if (lista.classList.contains("vazio")) {
+        lista.innerHTML = "";
+        lista.classList.remove("vazio");
+      }
+
+      const memoria = document.createElement("article");
+      memoria.className = "memoria";
+
+      const nome = document.createElement("h3");
+      nome.textContent = titulo;
+
+      const tipo = document.createElement("p");
+      tipo.textContent = categoria;
+
+      const dataTexto = document.createElement("div");
+      dataTexto.className = "data-memoria";
+      dataTexto.textContent = data.split("-").reverse().join("/");
+
+      const texto = document.createElement("p");
+      texto.textContent = descricao || "Uma lembrança especial.";
+
+      memoria.appendChild(nome);
+      memoria.appendChild(tipo);
+      memoria.appendChild(dataTexto);
+      memoria.appendChild(texto);
+
+      let urlFoto = null;
+
+      if (arquivo) {
+        urlFoto = URL.createObjectURL(arquivo);
+
+        const imagem = document.createElement("img");
+        imagem.src = urlFoto;
+        imagem.alt = "Foto da lembrança";
+
+        memoria.appendChild(imagem);
+      }
+
+      const excluir = document.createElement("button");
+      excluir.type = "button";
+      excluir.className = "excluir";
+      excluir.textContent = "Excluir lembrança";
+
+      excluir.addEventListener("click", function() {
+        if (urlFoto) {
+          URL.revokeObjectURL(urlFoto);
+        }
+
+        memoria.remove();
+
+        if (lista.children.length === 0) {
+          lista.className = "vazio";
+          lista.textContent = "Suas lembranças aparecerão aqui.";
+        }
+      });
+
+      memoria.appendChild(excluir);
+      lista.prepend(memoria);
+
+      formulario.reset();
+    });
+  </script>
+
+</body>
+</html>
