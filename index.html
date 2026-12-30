@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff9fc">
+  <meta name="theme-color" content="#f8dce9">
+
   <title>Creselle | Maternidade e cuidado</title>
+
+  <link rel="manifest" href="./manifest.json">
 
   <style>
     * {
@@ -113,11 +116,11 @@
 
   <header>
     <h1>🦋 Creselle</h1>
-    <p>Cada descoberta, cada cuidado,<br>cada nova versão de nós.</p>
+    <p>Cada descoberta, cada cuidado,<br>
+    cada nova versão de nós.</p>
   </header>
 
   <main>
-
     <section class="welcome">
       <h2>Um espaço para cuidar de vocês.</h2>
       <p>
@@ -154,12 +157,22 @@
       </div>
 
     </section>
-
   </main>
 
   <footer>
     Creselle © 2026 · Feito para acompanhar cada fase.
   </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch((erro) => {
+            console.error("Erro ao registrar o serviço:", erro);
+          });
+      });
+    }
+  </script>
 
 </body>
 </html>
