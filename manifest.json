@@ -1,0 +1,14 @@
+
+{
+  "name": "Creselle - Maternidade e Bebê",
+  "short_name": "Creselle",
+  "description": "Um espaço para acompanhar a maternidade, cuidar da mãe e registrar o desenvolvimento do bebê.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9fc",
+  "theme_color": "#f8dce9",
+  "icons": []
+}
