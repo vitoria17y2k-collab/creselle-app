@@ -262,15 +262,92 @@
 
   </main>
 
-  <script>
-    document.getElementById("formPerfil").addEventListener("submit", function(event) {
-      event.preventDefault();
+  <script type="module">
+  import "./supabase-config.js";
 
-      alert(
-        "A tela de perfil está pronta! " +
-        "Na próxima etapa vamos conectar os dados ao armazenamento seguro."
-      );
-    });
+  const supabase = window.creselleSupabase;
+  const formulario = document.getElementById("formPerfil");
+
+  async function carregarPerfil() {
+    const { data: usuario, error } = await supabase.auth.getUser();
+
+    if (error || !usuario.user) {
+      alert("Entre na sua conta para acessar seu perfil.");
+      window.location.href = "./entrar.html";
+      return;
+    }
+
+    const { data, error: erroPerfil } = await supabase
+      .from("perfis")
+      .select("*")
+      .eq("id", usuario.user.id)
+      .maybeSingle();
+
+    if (erroPerfil) {
+      alert("Não foi possível carregar o perfil.");
+      return;
+    }
+
+    if (data) {
+      document.getElementById("nomeMae").value = data.nome || "";
+      document.getElementById("nascimentoMae").value = data.nascimento_mae || "";
+      document.getElementById("emailMae").value = data.email || usuario.user.email || "";
+      document.getElementById("cidade").value = data.cidade || "";
+      document.getElementById("estado").value = data.estado || "";
+      document.getElementById("nomeBebe").value = data.nome_bebe || "";
+      document.getElementById("sexo").value = data.sexo || "";
+      document.getElementById("dataNascimento").value = data.data_nascimento_bebe || "";
+      document.getElementById("situacao").value = data.situacao || "gestacao";
+    } else {
+      document.getElementById("emailMae").value = usuario.user.email || "";
+    }
+  }
+
+  formulario.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const { data: usuario, error } = await supabase.auth.getUser();
+
+    if (error || !usuario.user) {
+      alert("Sua sessão expirou. Entre novamente.");
+      window.location.href = "./entrar.html";
+      return;
+    }
+
+    const botao = formulario.querySelector("button");
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+
+    const perfil = {
+      id: usuario.user.id,
+      nome: document.getElementById("nomeMae").value.trim(),
+      nascimento_mae: document.getElementById("nascimentoMae").value || null,
+      email: usuario.user.email,
+      cidade: document.getElementById("cidade").value.trim(),
+      estado: document.getElementById("estado").value,
+      nome_bebe: document.getElementById("nomeBebe").value.trim(),
+      sexo: document.getElementById("sexo").value,
+      data_nascimento_bebe: document.getElementById("dataNascimento").value || null,
+      situacao: document.getElementById("situacao").value
+    };
+
+    try {
+      const { error: erroSalvar } = await supabase
+        .from("perfis")
+        .upsert(perfil, { onConflict: "id" });
+
+      if (erroSalvar) throw erroSalvar;
+
+      alert("Perfil salvo com sucesso!");
+    } catch (erro) {
+      alert("Não foi possível salvar: " + erro.message);
+    } finally {
+      botao.disabled = false;
+      botao.textContent = "Salvar meu perfil";
+    }
+  });
+
+  carregarPerfil();
   </script>
 
 </body>
