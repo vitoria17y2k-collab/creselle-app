@@ -144,7 +144,7 @@
     </div>
 
   <section class="boas-vindas">
-    <h2>Um espaço para cuidar de vocês. ♡</h2>
+    <h2 id="saudacao">Olá! Que bom ter você aqui. ♡</h2>
     <p>
       Acompanhe a maternidade, registre o crescimento do bebê,
       organize sua rotina e guarde os momentos especiais.
@@ -214,8 +214,19 @@
 
   if (error || !data.session) {
     window.location.replace("./entrar.html");
-  } else {
+} else {
     document.body.style.visibility = "visible";
+
+    const { data: perfil } = await window.creselleSupabase
+      .from("perfis")
+      .select("nome")
+      .eq("id", data.session.user.id)
+      .maybeSingle();
+
+    if (perfil && perfil.nome) {
+      document.getElementById("saudacao").textContent =
+        "Olá, " + perfil.nome + "! Que bom ter você aqui. ♡";
+    }
   }
     document.getElementById("sairConta").addEventListener("click", async () => {
     await window.creselleSupabase.auth.signOut();
