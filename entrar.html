@@ -185,12 +185,39 @@
 
   </div>
 
-  <script>
-    document.getElementById("formEntrar").addEventListener("submit", function(event) {
-      event.preventDefault();
+  <script type="module">
+  import "./supabase-config.js";
 
-      alert("A entrada será conectada ao sistema de contas na próxima etapa.");
-    });
+  const formulario = document.getElementById("formEntrar");
+
+  formulario.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+
+    const botao = formulario.querySelector("button");
+    botao.disabled = true;
+    botao.textContent = "Entrando...";
+
+    try {
+      const { error } = await window.creselleSupabase.auth.signInWithPassword({
+        email,
+        password: senha
+      });
+
+      if (error) throw error;
+
+      alert("Login realizado com sucesso!");
+      window.location.href = "./inicio.html";
+
+    } catch (erro) {
+      alert("Não foi possível entrar: " + erro.message);
+    } finally {
+      botao.disabled = false;
+      botao.textContent = "Entrar na minha conta";
+    }
+  });
   </script>
 
 </body>
