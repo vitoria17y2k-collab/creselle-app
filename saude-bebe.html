@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9fc">
+  <title>Saúde do bebê | Creselle</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #fff9fc;
+      color: #554653;
+    }
+
+    main {
+      max-width: 540px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 15px 0 25px;
+    }
+
+    header h1 {
+      color: #946a91;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #887987;
+      font-size: 14px;
+    }
+
+    .voltar {
+      display: inline-block;
+      color: #946a91;
+      text-decoration: none;
+      margin-bottom: 15px;
+    }
+
+    .cartao {
+      background: white;
+      border: 1px solid #f0e3ee;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px #eadce633;
+    }
+
+    h2 {
+      color: #946a91;
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: #946a91;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e8d9e7;
+      border-radius: 10px;
+      background: #fffafd;
+      color: #554653;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #946a91;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #botaoSalvar {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .campo-especial {
+      background: #fff7fb;
+      border: 1px solid #f0e3ee;
+      border-radius: 12px;
+      padding: 13px;
+      margin-top: 15px;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .registro {
+      background: #fff7fb;
+      border: 1px solid #f0e3ee;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .registro strong {
+      color: #946a91;
+    }
+
+    .registro p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 10px;
+    }
+
+    .acoes button {
+      flex: 1;
+    }
+
+    .botaoExcluir {
+      background: #b87987;
+    }
+
+    .botaoSecundario {
+      width: 100%;
+      margin-top: 12px;
+      background: #d8c2d5;
+      color: #554653;
+    }
+
+    .vazio {
+      color: #998c98;
+      font-size: 14px;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    #mensagem {
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .orientacao {
+      font-size: 12px;
+      color: #887987;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: #a18e9f;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+
+<body style="visibility:hidden;">
+
+<main>
+
+  <a class="voltar" href="inicio.html">← Voltar ao início</a>
+
+  <header>
+    <h1>🦋 Saúde do bebê</h1>
+    <p>Pequenos cuidados para acompanhar cada fase.</p>
+  </header>
+
+  <section class="cartao">
+    <h2 id="tituloFormulario">Novo registro ♡</h2>
+
+    <form id="formulario">
+
+      <label for="tipo">O que deseja registrar?</label>
+      <select id="tipo" required>
+        <option value="">Selecione</option>
+        <option value="Vacina">Vacina</option>
+        <option value="Consulta">Consulta</option>
+        <option value="Crescimento">Crescimento</option>
+      </select>
+
+      <label for="titulo" id="rotuloTitulo">Nome do registro</label>
+      <input type="text" id="titulo" required
+        placeholder="Ex.: nome da vacina ou motivo da consulta">
+
+      <label for="data">Data do registro</label>
+      <input type="date" id="data" required>
+
+      <label for="horario">Horário (opcional)</label>
+      <input type="time" id="horario">
+
+      <div id="camposVacina" class="campo-especial oculto">
+        <h3>Vacinação ♡</h3>
+
+        <label for="proximaData">Data da próxima dose (se houver)</label>
+        <input type="date" id="proximaData">
+
+        <p class="orientacao">
+          Confira o calendário de vacinação e as datas com a equipe de saúde.
+        </p>
+      </div>
+
+      <div id="camposConsulta" class="campo-especial oculto">
+        <h3>Consulta ♡</h3>
+
+        <label for="profissional">Profissional de saúde</label>
+        <input type="text" id="profissional"
+          placeholder="Ex.: pediatra">
+
+        <label for="local">Local da consulta</label>
+        <input type="text" id="local"
+          placeholder="Ex.: posto de saúde">
+
+        <label for="proximaDataConsulta">Data do próximo retorno</label>
+        <input type="date" id="proximaDataConsulta">
+      </div>
+
+      <div id="camposCrescimento" class="campo-especial oculto">
+        <h3>Medidas do bebê ♡</h3>
+
+        <label for="peso">Peso em kg</label>
+        <input type="number" id="peso" min="0" max="30"
+          step="0.001" placeholder="Ex.: 3.250">
+
+        <label for="comprimento">Comprimento em cm</label>
+        <input type="number" id="comprimento" min="0" max="120"
+          step="0.1" placeholder="Ex.: 49.5">
+
+        <label for="perimetro">Perímetro da cabeça em cm</label>
+        <input type="number" id="perimetro" min="0" max="70"
+          step="0.1" placeholder="Ex.: 35">
+
+        <p class="orientacao">
+          Registre as medidas informadas pela equipe de saúde.
+          A avaliação do crescimento deve ser feita por um profissional.
+        </p>
+      </div>
+
+      <label for="detalhes">Observações e orientações</label>
+      <textarea id="detalhes"
+        placeholder="Escreva outras informações..."></textarea>
+
+      <button type="submit" id="botaoSalvar">
+        Adicionar registro
+      </button>
+
+      <button type="button" id="cancelarEdicao"
+        class="botaoSecundario oculto">
+        Cancelar edição
+      </button>
+
+      <p id="mensagem"></p>
+
+    </form>
+  </section>
+
+  <section class="cartao">
+    <h2>Histórico de saúde ♡</h2>
+
+    <label for="filtroTipo">Filtrar por tipo</label>
+    <select id="filtroTipo">
+      <option value="">Todos os registros</option>
+      <option value="Vacina">Vacinas</option>
+      <option value="Consulta">Consultas</option>
+      <option value="Crescimento">Crescimento</option>
+    </select>
+
+    <label for="filtroData">Filtrar por data</label>
+    <input type="date" id="filtroData">
+
+    <button type="button" class="botaoSecundario"
+      id="limparFiltros">
+      Limpar filtros
+    </button>
+
+    <div id="lista" class="vazio">
+      Carregando registros...
+    </div>
+  </section>
+
+  <button id="sairConta" style="width:100%;">
+    Sair da conta
+  </button>
+
+  <footer>
+    Creselle © 2026 · Cada cuidado conta.
+  </footer>
+
+</main>
+
+<script type="module">
+  import "./supabase-config.js";
+
+  const supabase = window.creselleSupabase;
+
+  const formulario = document.getElementById("formulario");
+  const lista = document.getElementById("lista");
+  const mensagem = document.getElementById("mensagem");
+  const botaoSalvar = document.getElementById("botaoSalvar");
+  const tipo = document.getElementById("tipo");
+
+  let usuarioId = null;
+  let registrosCarregados = [];
+  let registroEditando = null;
+
+  const campos = {
+    tipo: document.getElementById("tipo"),
+    titulo: document.getElementById("titulo"),
+    data: document.getElementById("data"),
+    horario: document.getElementById("horario"),
+    profissional: document.getElementById("profissional"),
+    local: document.getElementById("local"),
+    peso: document.getElementById("peso"),
+    comprimento: document.getElementById("comprimento"),
+    perimetro: document.getElementById("perimetro"),
+    proximaData: document.getElementById("proximaData"),
+    proximaDataConsulta: document.getElementById("proximaDataConsulta"),
+    detalhes: document.getElementById("detalhes")
+  };
+
+  const { data: sessao, error: erroSessao } =
+    await supabase.auth.getSession();
+
+  if (erroSessao || !sessao.session) {
+    window.location.replace("./entrar.html");
+  } else {
+    usuarioId = sessao.session.user.id;
+    document.body.style.visibility = "visible";
+    preencherDataAtual();
+    await carregarRegistros();
+  }
+
+  function preencherDataAtual() {
+    const agora = new Date();
+
+    const ano = agora.getFullYear();
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dia = String(agora.getDate()).padStart(2, "0");
+
+    campos.data.value = `${ano}-${mes}-${dia}`;
+
+    campos.horario.value =
+      `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function mostrarCampos() {
+    document.getElementById("camposVacina")
+      .classList.toggle("oculto", tipo.value !== "Vacina");
+
+    document.getElementById("camposConsulta")
+      .classList.toggle("oculto", tipo.value !== "Consulta");
+
+    document.getElementById("camposCrescimento")
+      .classList.toggle("oculto", tipo.value !== "Crescimento");
+
+    const rotulo = document.getElementById("rotuloTitulo");
+
+    if (tipo.value === "Vacina") {
+      rotulo.textContent = "Nome da vacina";
+      campos.titulo.placeholder = "Ex.: nome da vacina";
+    } else if (tipo.value === "Consulta") {
+      rotulo.textContent = "Motivo da consulta";
+      campos.titulo.placeholder = "Ex.: consulta de rotina";
+    } else if (tipo.value === "Crescimento") {
+      rotulo.textContent = "Descrição do registro";
+      campos.titulo.placeholder = "Ex.: medidas do mês";
+    } else {
+      rotulo.textContent = "Nome do registro";
+      campos.titulo.placeholder = "Digite o nome do registro";
+    }
+  }
+
+  tipo.addEventListener("change", mostrarCampos);
+
+  document.getElementById("sairConta").addEventListener(
+    "click",
+    async () => {
+      await supabase.auth.signOut();
+      window.location.replace("./entrar.html");
+    }
+  );
+
+  async function carregarRegistros() {
+    lista.textContent = "Carregando registros...";
+    lista.className = "vazio";
+
+    const { data: registros, error } = await supabase
+      .from("saude_bebe")
+      .select("*")
+      .eq("perfil_id", usuarioId)
+      .order("data", { ascending: false })
+      .order("horario", { ascending: false });
+
+    if (error) {
+      lista.textContent = "Não foi possível carregar os registros.";
+      console.error(error);
+      return;
+    }
+
+    registrosCarregados = registros || [];
+    mostrarRegistros();
+  }
+
+  function adicionarLinha(item, texto) {
+    if (texto === null || texto === undefined || texto === "") return;
+
+    const linha = document.createElement("p");
+    linha.textContent = item + ": " + texto;
+    return linha;
+  }
+
+  function mostrarRegistros() {
+    lista.innerHTML = "";
+
+    const tipoFiltro = document.getElementById("filtroTipo").value;
+    const dataFiltro = document.getElementById("filtroData").value;
+
+    const filtrados = registrosCarregados.filter((registro) => {
+      return (!tipoFiltro || registro.tipo === tipoFiltro) &&
+        (!dataFiltro || registro.data === dataFiltro);
+    });
+
+    if (filtrados.length === 0) {
+      lista.className = "vazio";
+      lista.textContent = registrosCarregados.length === 0
+        ? "Nenhum registro cadastrado ainda."
+        : "Nenhum registro encontrado com esses filtros.";
+      return;
+    }
+
+    lista.className = "";
+
+    filtrados.forEach((registro) => {
+      const item = document.createElement("div");
+      item.className = "registro";
+
+      const titulo = document.createElement("strong");
+      titulo.textContent = registro.tipo + " · " + registro.titulo;
+
+      const dataTexto = document.createElement("p");
+      dataTexto.textContent =
+        registro.data.split("-").reverse().join("/") +
+        (registro.horario ? " às " + registro.horario.slice(0, 5) : "");
+
+      item.append(titulo, dataTexto);
+
+      const linhas = [
+        adicionarLinha("Profissional", registro.profissional),
+        adicionarLinha("Local", registro.local),
+        adicionarLinha("Peso", registro.peso ? registro.peso + " kg" : ""),
+        adicionarLinha("Comprimento", registro.comprimento ? registro.comprimento + " cm" : ""),
+        adicionarLinha("Perímetro da cabeça", registro.perimetro_cefalico ? registro.perimetro_cefalico + " cm" : ""),
+        adicionarLinha("Próxima data", registro.proxima_data ? registro.proxima_data.split("-").reverse().join("/") : ""),
+        adicionarLinha("Observações", registro.detalhes || "Sem observações adicionais.")
+      ];
+
+      linhas.forEach((linha) => {
+        if (linha) item.appendChild(linha);
+      });
+
+      const acoes = document.createElement("div");
+      acoes.className = "acoes";
+
+      const editar = document.createElement("button");
+      editar.textContent = "Editar";
+      editar.addEventListener("click", () => iniciarEdicao(registro));
+
+      const excluir = document.createElement("button");
+      excluir.textContent = "Excluir";
+      excluir.className = "botaoExcluir";
+      excluir.addEventListener("click", () => excluirRegistro(registro));
+
+      acoes.append(editar, excluir);
+      item.appendChild(acoes);
+      lista.appendChild(item);
+    });
+  }
+
+  document.getElementById("filtroTipo").addEventListener(
+    "change", mostrarRegistros
+  );
+
+  document.getElementById("filtroData").addEventListener(
+    "change", mostrarRegistros
+  );
+
+  document.getElementById("limparFiltros").addEventListener(
+    "click", () => {
+      document.getElementById("filtroTipo").value = "";
+      document.getElementById("filtroData").value = "";
+      mostrarRegistros();
+    }
+  );
+
+  function iniciarEdicao(registro) {
+    registroEditando = registro.id;
+
+    campos.tipo.value = registro.tipo;
+    campos.titulo.value = registro.titulo || "";
+    campos.data.value = registro.data || "";
+    campos.horario.value = registro.horario
+      ? registro.horario.slice(0, 5) : "";
+
+    campos.profissional.value = registro.profissional || "";
+    campos.local.value = registro.local || "";
+    campos.peso.value = registro.peso ?? "";
+    campos.comprimento.value = registro.comprimento ?? "";
+    campos.perimetro.value = registro.perimetro_cefalico ?? "";
+    campos.proximaData.value =
+      registro.tipo === "Vacina" ? registro.proxima_data || "" : "";
+
+    campos.proximaDataConsulta.value =
+      registro.tipo === "Consulta" ? registro.proxima_data || "" : "";
+
+    campos.detalhes.value = registro.detalhes || "";
+
+    mostrarCampos();
+
+    document.getElementById("tituloFormulario").textContent =
+      "Editar registro ♡";
+
+    botaoSalvar.textContent = "Salvar alterações";
+
+    document.getElementById("cancelarEdicao")
+      .classList.remove("oculto");
+
+    mensagem.textContent = "Editando registro.";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelarEdicao() {
+    registroEditando = null;
+    formulario.reset();
+
+    preencherDataAtual();
+    mostrarCampos();
+
+    document.getElementById("tituloFormulario").textContent =
+      "Novo registro ♡";
+
+    botaoSalvar.textContent = "Adicionar registro";
+
+    document.getElementById("cancelarEdicao")
+      .classList.add("oculto");
+
+    mensagem.textContent = "";
+  }
+
+  document.getElementById("cancelarEdicao")
+    .addEventListener("click", cancelarEdicao);
+
+  formulario.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    mensagem.textContent = "";
+
+    const tipoAtual = campos.tipo.value;
+    const tituloAtual = campos.titulo.value.trim();
+
+    if (!tipoAtual || !tituloAtual || !campos.data.value) {
+      mensagem.textContent = "Preencha o tipo, o nome e a data.";
+      return;
+    }
+
+    if (tipoAtual === "Crescimento") {
+      if (
+        campos.peso.value === "" &&
+        campos.comprimento.value === "" &&
+        campos.perimetro.value === ""
+      ) {
+        mensagem.textContent =
+          "Informe pelo menos uma medida de crescimento.";
+        return;
+      }
+    }
+
+    const registro = {
+      perfil_id: usuarioId,
+      tipo: tipoAtual,
+      titulo: tituloAtual,
+      data: campos.data.value,
+      horario: campos.horario.value || null,
+      profissional: tipoAtual === "Consulta"
+        ? campos.profissional.value.trim() || null : null,
+      local: tipoAtual === "Consulta"
+        ? campos.local.value.trim() || null : null,
+      peso: tipoAtual === "Crescimento" && campos.peso.value !== ""
+        ? Number(campos.peso.value) : null,
+      comprimento: tipoAtual === "Crescimento" && campos.comprimento.value !== ""
+        ? Number(campos.comprimento.value) : null,
+      perimetro_cefalico: tipoAtual === "Crescimento" && campos.perimetro.value !== ""
+        ? Number(campos.perimetro.value) : null,
+      proxima_data: tipoAtual === "Vacina"
+        ? campos.proximaData.value || null
+        : tipoAtual === "Consulta"
+          ? campos.proximaDataConsulta.value || null
+          : null,
+      detalhes: campos.detalhes.value.trim() || null
+    };
+
+    botaoSalvar.disabled = true;
+    botaoSalvar.textContent = "Salvando...";
+
+    let resultado;
+
+    if (registroEditando) {
+      resultado = await supabase
+        .from("saude_bebe")
+        .update(registro)
+        .eq("id", registroEditando)
+        .eq("perfil_id", usuarioId);
+    } else {
+      resultado = await supabase
+        .from("saude_bebe")
+        .insert([registro]);
+    }
+
+    botaoSalvar.disabled = false;
+    botaoSalvar.textContent = registroEditando
+      ? "Salvar alterações" : "Adicionar registro";
+
+    if (resultado.error) {
+      mensagem.textContent =
+        "Não foi possível salvar. Tente novamente.";
+      console.error(resultado.error);
+      return;
+    }
+
+    mensagem.textContent = "Registro salvo com sucesso! ♡";
+
+    cancelarEdicao();
+    mensagem.textContent = "Registro salvo com sucesso! ♡";
+
+    await carregarRegistros();
+  });
+
+  async function excluirRegistro(registro) {
+    const confirmar = confirm(
+      "Deseja realmente excluir este registro?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabase
+      .from("saude_bebe")
+      .delete()
+      .eq("id", registro.id)
+      .eq("perfil_id", usuarioId);
+
+    if (error) {
+      alert("Não foi possível excluir o registro.");
+      console.error(error);
+      return;
+    }
+
+    await carregarRegistros();
+    alert("Registro excluído com sucesso.");
+  }
+
+</script>
+
+</body>
+</html>
