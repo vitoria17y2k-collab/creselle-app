@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -137,11 +138,12 @@
     <h1>🦋 Creselle</h1>
     <p>Cada descoberta, cada cuidado, cada nova versão de nós.</p>
   </header>
-    <div style="text-align: right; margin: 10px 0 20px;">
+
+  <div style="text-align: right; margin: 10px 0 20px;">
     <button id="sairConta" style="background: #946a91; color: white; border: none; padding: 11px 18px; border-radius: 12px; font-size: 14px;">
       Sair da conta
     </button>
-    </div>
+  </div>
 
   <section class="boas-vindas">
     <h2 id="saudacao">Olá! Que bom ter você aqui. ♡</h2>
@@ -155,7 +157,7 @@
 
   <section class="grade">
 
-    <a class="cartao" href="familia.html">
+    <a class="cartao" href="perfil.html">
       <span class="icone">👩‍🍼</span>
       <strong>Meu perfil</strong>
       <small>Suas informações e as do bebê.</small>
@@ -165,6 +167,12 @@
       <span class="icone">🍼</span>
       <strong>Rotina do bebê</strong>
       <small>Alimentação, sono, fraldas e cuidados.</small>
+    </a>
+
+    <a class="cartao" href="saude-bebe.html">
+      <span class="icone">🩺</span>
+      <strong>Saúde do bebê</strong>
+      <small>Vacinas, consultas e crescimento.</small>
     </a>
 
     <a class="cartao" href="organizacao.html">
@@ -179,10 +187,10 @@
       <small>Fotos, conquistas e momentos especiais.</small>
     </a>
 
-    <a class="cartao" href="cadastro.html">
+    <a class="cartao" href="familia.html">
       <span class="icone">👨‍👩‍👧</span>
       <strong>Minha família</strong>
-      <small>Área de cadastro e acesso.</small>
+      <small>Organize os familiares.</small>
     </a>
 
     <a class="cartao" href="entrar.html">
@@ -198,6 +206,7 @@
   <section class="atalhos">
     <a href="perfil.html">♡ Completar meu perfil</a>
     <a href="rotina-bebe.html">♡ Registrar um cuidado do bebê</a>
+    <a href="saude-bebe.html">♡ Registrar vacina, consulta ou crescimento</a>
     <a href="organizacao.html">♡ Adicionar uma tarefa</a>
     <a href="memorias.html">♡ Guardar uma lembrança</a>
   </section>
@@ -207,32 +216,34 @@
     Feito para acompanhar cada fase.
   </footer>
 
-<script type="module">
-  import "./supabase-config.js";
+  <script type="module">
+    import "./supabase-config.js";
 
-  const { data, error } = await window.creselleSupabase.auth.getSession();
+    const { data, error } =
+      await window.creselleSupabase.auth.getSession();
 
-  if (error || !data.session) {
-    window.location.replace("./entrar.html");
-} else {
-    document.body.style.visibility = "visible";
+    if (error || !data.session) {
+      window.location.replace("./entrar.html");
+    } else {
+      document.body.style.visibility = "visible";
 
-    const { data: perfil } = await window.creselleSupabase
-      .from("perfis")
-      .select("nome")
-      .eq("id", data.session.user.id)
-      .maybeSingle();
+      const { data: perfil } = await window.creselleSupabase
+        .from("perfis")
+        .select("nome")
+        .eq("id", data.session.user.id)
+        .maybeSingle();
 
-    if (perfil && perfil.nome) {
-      document.getElementById("saudacao").textContent =
-        "Olá, " + perfil.nome + "! Que bom ter você aqui. ♡";
+      if (perfil && perfil.nome) {
+        document.getElementById("saudacao").textContent =
+          "Olá, " + perfil.nome + "! Que bom ter você aqui. ♡";
+      }
     }
-  }
+
     document.getElementById("sairConta").addEventListener("click", async () => {
-    await window.creselleSupabase.auth.signOut();
-    window.location.replace("./entrar.html");
-  });
-</script>
+      await window.creselleSupabase.auth.signOut();
+      window.location.replace("./entrar.html");
+    });
+  </script>
 
 </body>
 </html>
